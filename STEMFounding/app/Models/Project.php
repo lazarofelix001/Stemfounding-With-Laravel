@@ -44,4 +44,18 @@ class Project extends Model
 
         return min(100, ($this->current_funding / $this->max_funding) * 100);
     }
+    public function hasReachedMinimum()
+    {
+        return $this->current_funding >= $this->min_funding;
+    }
+
+    public function hasReachedMaximum()
+    {
+        return $this->current_funding >= $this->max_funding;
+    }
+
+    public function isExpired()
+    {
+        return $this->deadline < now();
+    }
 }
