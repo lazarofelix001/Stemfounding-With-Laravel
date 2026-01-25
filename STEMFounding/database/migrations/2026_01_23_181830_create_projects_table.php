@@ -13,12 +13,23 @@ return new class extends Migration
     {
         Schema::create('projects', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
+
             $table->string('title');
             $table->text('description');
             $table->string('image_url');
             $table->string('video_url')->nullable();
+
+            $table->decimal('min_funding', 10, 2);
+            $table->decimal('max_funding', 10, 2);
+            $table->decimal('current_funding', 10, 2)->default(0);
+
+            $table->date('deadline');
+
+            $table->enum('status', ['pending', 'active', 'inactive', 'rejected'])->default('pending');
+
+            $table->timestamps();
         });
     }
 
