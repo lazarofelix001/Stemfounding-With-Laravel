@@ -9,14 +9,18 @@ use Illuminate\Support\Facades\Auth;
 
 class RoleMiddleware
 {
-    public function handle(Request $request, Closure $next, string $role): Response
+        public function handle(Request $request, Closure $next, ...$roles): Response
     {
-        if (Auth::check() && Auth::user()->role === $role) {
-            $salida = $next($request);
-        }else{
-            $salida = redirect('/');
+                if (!Auth::check()) {
+            return redirect()->route('login')->with('error', 'Por favor inicia sesión primero.');
         }
 
-        return $salida;
+        $userRole = Auth::user()->role;
+
+        if (in_array($userRole, $roles)) {
+            return $next($request);
+        }
+
+        return redirect()->route('home')->with('error', 'No tienes permisos para acceder a esta página.');
     }
 }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Http\request;
 
 class LoginController extends Controller
 {
@@ -37,4 +38,17 @@ class LoginController extends Controller
         $this->middleware('guest')->except('logout');
         $this->middleware('auth')->only('logout');
     }
+
+    public function authenticated(Request $request, $user)
+{
+    if ($user->role === 'admin') {
+        return redirect()->route('admin.dashboard');
+    } elseif ($user->role === 'investor') {
+        return redirect()->route('investor.projects');
+    } elseif ($user->role === 'entrepreneur') {
+        return redirect()->route('entrepreneur.projects');
+    }
+
+    return redirect('/home');
+}
 }
