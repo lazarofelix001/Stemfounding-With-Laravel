@@ -28,5 +28,20 @@ class Project extends Model
         'max_funding' => 'decimal:2',
         'current_funding' => 'decimal:2',
     ];
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+    public function investments()
+    {
+        return $this->hasMany(Investment::class);
+    }
+    public function getFundingPercentageAttribute()
+    {
+        if ($this->max_funding == 0) {
+            return 0;
+        }
 
+        return min(100, ($this->current_funding / $this->max_funding) * 100);
+    }
 }
