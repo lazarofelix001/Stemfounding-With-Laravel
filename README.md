@@ -5,3 +5,17 @@
 - **Objetivo:** Empezar proyecto.
 - **Progreso:** Proyecto creado y pequeños avances en autenticación.
 
+**Miercoles:**
+- **Objetivo: Creacion del login**
+  -**Tiempo estimado: 2H**
+- **Progreso: Login funcional.**
+
+**Domingo:**
+- **Objetivo: Creacion de proyectos con su respectivo formulario**
+  - **Tiempo estimado: 4H**
+- **Progreso: Creacion de migraciones, modelo y controller.**
+
+**Lunes**
+- **Objetivo: Terminar Proyectos**
+  - **Tiempo estimado: 3H**
+
