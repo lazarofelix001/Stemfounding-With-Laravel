@@ -16,6 +16,11 @@ class CheckBanned
      */
     public function handle(Request $request, Closure $next): Response
     {
+        if (Auth::check() && Auth::user()->banned) {
+            Auth::logout();
+            return redirect()->route('login')
+                ->with('error', 'Tu cuenta ha sido suspendida. Contacta con el administrador.');
+        }
         return $next($request);
     }
 }
