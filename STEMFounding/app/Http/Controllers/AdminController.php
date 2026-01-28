@@ -26,4 +26,28 @@ class AdminController extends Controller
 
         return view('admin.projects.pending', compact('projects'));
     }
+
+    public function approveProject(Project $project)
+    {
+        if ($project->status !== 'pending') {
+            return redirect()->back()->with('error', 'Solo se pueden aprobar proyectos pendientes.');
+        }
+
+        $project->update(['status' => 'active']);
+
+        return redirect()->route('admin.projects.pending')
+            ->with('success', 'Proyecto aprobado exitosamente.');
+    }
+
+    public function rejectProject(Project $project)
+    {
+        if ($project->status !== 'pending') {
+            return redirect()->back()->with('error', 'Solo se pueden rechazar proyectos pendientes.');
+        }
+
+        $project->update(['status' => 'rejected']);
+
+        return redirect()->route('admin.projects.pending')
+            ->with('success', 'Proyecto rechazado.');
+    }
 }
