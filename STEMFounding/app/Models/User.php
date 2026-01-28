@@ -24,6 +24,7 @@ class User extends Authenticatable
         'password',
         'role',
         'banned',
+        'wallet',
     ];
 
     /**
@@ -47,11 +48,16 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'banned' => 'boolean',
+            'wallet' => 'decimal:2',
         ];
     }
     public function projects()
     {
-    return $this->hasMany(Project::class);
+        return $this->hasMany(Project::class);
     }
 
+    public function investments()
+    {
+        return $this->hasMany(Investment::class);
+    }
 }
