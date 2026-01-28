@@ -20,7 +20,7 @@
   - **Tiempo estimado: 3H**
 
 **Miercoles 28:**
-- **Objetivo: Terminar proyectos**
+- **Objetivo: Terminar Todo lo referente a los proyectos**
   - **Tiempo estimado: 5H**
   - **Progreso:**
     - **Creacion y visualizacion de proyectos.**
