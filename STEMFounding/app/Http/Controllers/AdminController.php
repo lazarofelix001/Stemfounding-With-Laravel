@@ -50,4 +50,54 @@ class AdminController extends Controller
         return redirect()->route('admin.projects.pending')
             ->with('success', 'Proyecto rechazado.');
     }
+
+    public function allProjects()
+    {
+        $projects = Project::with('user')
+            ->orderBy('created_at', 'desc')
+            ->paginate(10);
+
+        return view('admin.projects.index', compact('projects'));
+    }
+
+    public function deactivateProject(Project $project)
+    {
+        if ($project->status !== 'active') {
+            return redirect()->back()->with('error', 'Solo se pueden desactivar proyectos activos.');
+        }
+
+        $project->update(['status' => 'inactive']);
+
+        return redirect()->back()
+            ->with('success', 'Proyecto desactivado. Los fondos serán devueltos a los inversores.');
+    }
+
+    public function users()
+    {
+        $users = User::where('role', '!=', 'admin')
+            ->orderBy('created_at', 'desc')
+            ->paginate(15);
+
+        return view('admin.users.index', compact('users'));
+    }
+
+    public function banUser(User $user)
+    {
+        if ($user->role === 'admin') {
+            return redirect()->back()->with('error', 'No puedes banear a un administrador.');
+        }
+
+        $user->update(['banned' => true]);
+
+        return redirect()->back()
+            ->with('success', 'Usuario baneado exitosamente.');
+    }
+
+    public function unbanUser(User $user)
+    {
+        $user->update(['banned' => false]);
+
+        return redirect()->back()
+            ->with('success', 'Usuario desbaneado exitosamente.');
+    }
 }
