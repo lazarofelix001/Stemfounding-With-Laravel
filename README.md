@@ -1,7 +1,26 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/-gOTPUEL)
 ## Diario de desarrollo
 
-**Lunes:**
+**Lunes 19:**
 - **Objetivo:** Empezar proyecto.
 - **Progreso:** Proyecto creado y pequeños avances en autenticación.
 
+**Miercoles 21:**
+- **Objetivo: Creacion del login**
+  -**Tiempo estimado: 2H**
+- **Progreso: Login funcional.**
+
+**Domingo 25:**
+- **Objetivo: Creacion de proyectos con su respectivo formulario**
+  - **Tiempo estimado: 4H**
+- **Progreso: Creacion de migraciones, modelo y controller.**
+
+**Lunes 26 **
+- **Objetivo: Terminar Proyectos**
+  - **Tiempo estimado: 3H**
+
+**Miercoles 28:**
+- **Objetivo: Terminar proyectos**
+  - **Tiempo estimado: 5H**
+  - **Progreso:**
+    - **Creacion y visualizacion de proyectos.**
