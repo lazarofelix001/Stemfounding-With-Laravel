@@ -28,9 +28,20 @@ Route::middleware(['auth', 'role:investor'])->prefix('investor')->name('investor
 
 // Emprendedores
 Route::middleware(['auth', 'role:entrepreneur'])->prefix('entrepreneur')->name('entrepreneur.')->group(function () {
-    Route::get('/projects', function () {
-        return '<h1>Área de Emprendedor</h1><p>Usuario: ' . Auth::user()->name . '</p><p>Rol: ' . Auth::user()->role . '</p>';
-    })->name('projects');
+
+    Route::get('/projects', [App\Http\Controllers\ProjectController::class, 'index'])
+        ->name('projects.index');
+
+
+    Route::get('/projects/create', [App\Http\Controllers\ProjectController::class, 'create'])
+        ->name('projects.create');
+
+    Route::post('/projects', [App\Http\Controllers\ProjectController::class, 'store'])
+        ->name('projects.store');
+
+
+    Route::get('/projects/{project}', [App\Http\Controllers\ProjectController::class, 'show'])
+        ->name('projects.show');
 });
 
 // Administradores
