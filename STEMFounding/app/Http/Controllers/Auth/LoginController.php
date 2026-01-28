@@ -46,7 +46,7 @@ class LoginController extends Controller
     } elseif ($user->role === 'investor') {
         return redirect()->route('investor.projects');
     } elseif ($user->role === 'entrepreneur') {
-        return redirect()->route('entrepreneur.projects');
+        return redirect()->route('entrepreneur.projects.index'); // ← Cambio aquí
     }
 
     return redirect('/home');
