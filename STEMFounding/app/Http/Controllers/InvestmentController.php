@@ -98,4 +98,45 @@ class InvestmentController extends Controller
         }
     }
 
+     public function myInvestments()
+    {
+        $investments = Auth::user()->investments()
+            ->with('project.user')
+            ->orderBy('created_at', 'desc')
+            ->paginate(10);
+
+        return view('investor.investments.index', compact('investments'));
+    }
+
+    public function addFunds(Request $request)
+    {
+        $validated = $request->validate([
+            'amount' => 'required|numeric|min:1',
+        ]);
+
+        Auth::user()->increment('wallet', $validated['amount']);
+
+        return redirect()->back()
+            ->with('success', '€' . number_format($validated['amount'], 2) . ' añadidos a tu monedero.');
+    }
+    public function withdrawFunds(Request $request)
+    {
+        $validated = $request->validate([
+            'amount' => 'required|numeric|min:1',
+        ]);
+
+        $amount = $validated['amount'];
+        $user = Auth::user();
+
+        if ($user->wallet < $amount) {
+            return redirect()->back()
+                ->with('error', 'No tienes suficiente saldo.');
+        }
+
+        $user->decrement('wallet', $amount);
+
+        return redirect()->back()
+            ->with('success', '€' . number_format($amount, 2) . ' retirados de tu monedero.');
+    }
+
 }
