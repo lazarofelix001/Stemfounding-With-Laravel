@@ -3,17 +3,20 @@
 
 **Lunes 19:**
 - **Objetivo:** Empezar proyecto.
-- **Progreso:** Proyecto creado y pequeños avances en autenticación.
+  - **Progreso:** 
+    - **Proyecto creado y pequeños avances en autenticación.**
 
 **Miercoles 21:**
 - **Objetivo: Creacion del login**
-  -**Tiempo estimado: 2H**
-- **Progreso: Login funcional.**
+  - **Tiempo estimado: 2H**
+  - **Progreso:**
+    - **Login funcional.**
 
 **Domingo 25:**
 - **Objetivo: Creacion de proyectos con su respectivo formulario**
   - **Tiempo estimado: 4H**
-- **Progreso: Creacion de migraciones, modelo y controller.**
+  - **Progreso:**
+    - **Creacion de migraciones, modelo y controller.**
 
 **Lunes 26 **
 - **Objetivo: Terminar Proyectos**
@@ -24,3 +27,10 @@
   - **Tiempo estimado: 5H**
   - **Progreso:**
     - **Creacion y visualizacion de proyectos.**
+    - **Comienzo de las funcionalidades de inversion**
+
+**Jueves 29**
+- **Objetivo: Terminar las inversiones y todo lo automatico**
+  - **Tiempo estimado: 6H**
+  - **Progreso:**
+    - **Implementadas las funcionalidades de inversion**
