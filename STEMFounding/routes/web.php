@@ -21,10 +21,28 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])
 
 // Inversores
 Route::middleware(['auth', 'checkBanned', 'role:investor'])->prefix('investor')->name('investor.')->group(function () {
-    Route::get('/projects', function () {
-        return '<h1>Área de Inversor</h1><p>Usuario: ' . Auth::user()->name . '</p><p>Rol: ' . Auth::user()->role . '</p>';
-    })->name('projects');
+    Route::get('/projects', [App\Http\Controllers\InvestmentController::class, 'index'])
+        ->name('projects.index');
+
+    Route::get('/projects/{project}', [App\Http\Controllers\InvestmentController::class, 'show'])
+        ->name('projects.show');
+
+    Route::post('/projects/{project}/invest', [App\Http\Controllers\InvestmentController::class, 'invest'])
+        ->name('projects.invest');
+
+    Route::get('/investments', [App\Http\Controllers\InvestmentController::class, 'myInvestments'])
+        ->name('investments.index');
+
+    Route::get('/wallet', [App\Http\Controllers\InvestorController::class, 'wallet'])
+        ->name('wallet');
+
+    Route::post('/wallet/add', [App\Http\Controllers\InvestmentController::class, 'addFunds'])
+        ->name('wallet.add');
+
+    Route::post('/wallet/withdraw', [App\Http\Controllers\InvestmentController::class, 'withdrawFunds'])
+        ->name('wallet.withdraw');
 });
+
 
 // Emprendedores
 Route::middleware(['auth', 'checkBanned', 'role:entrepreneur'])->prefix('entrepreneur')->name('entrepreneur.')->group(function () {
