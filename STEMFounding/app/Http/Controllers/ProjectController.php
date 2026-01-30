@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Project;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class ProjectController extends Controller
 {
@@ -65,6 +66,7 @@ class ProjectController extends Controller
         return redirect()->route('entrepreneur.projects.index')
             ->with('success', 'Proyecto creado exitosamente. Está pendiente de aprobación.');
     }
+
     public function show(Project $project)
     {
         if ($project->user_id !== Auth::id()) {
@@ -73,4 +75,40 @@ class ProjectController extends Controller
 
         return view('entrepreneur.projects.show', compact('project'));
     }
+
+
+    public function finalize(Project $project)
+    {
+        if ($project->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        if ($project->status !== 'active') {
+            return redirect()->back()
+                ->with('error', 'Solo puedes finalizar proyectos activos.');
+        }
+
+        if ($project->current_funding < $project->min_funding) {
+            return redirect()->back()
+                ->with('error', 'No puedes finalizar el proyecto sin haber alcanzado el mínimo de financiación.');
+        }
+
+        DB::beginTransaction();
+        try {
+            $project->user->increment('wallet', $project->current_funding);
+
+            $project->update(['status' => 'inactive']);
+
+            DB::commit();
+
+            return redirect()->route('entrepreneur.projects.show', $project)
+                ->with('success', '¡Proyecto finalizado exitosamente! €' . number_format($project->current_funding, 2) . ' transferidos a tu monedero.');
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()
+                ->with('error', 'Hubo un error al finalizar el proyecto.');
+        }
+    }
 }
+

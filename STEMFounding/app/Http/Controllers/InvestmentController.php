@@ -77,14 +77,6 @@ class InvestmentController extends Controller
                 'status' => 'invested',
             ]);
 
-            if ($project->current_funding >= $project->max_funding) {
-                $project->update(['status' => 'inactive']);
-
-                // Transferir fondos al emprendedor si alcanzó el mínimo
-                if ($project->hasReachedMinimum()) {
-                    $project->user->increment('wallet', $project->current_funding);
-                }
-            }
 
             DB::commit();
 
