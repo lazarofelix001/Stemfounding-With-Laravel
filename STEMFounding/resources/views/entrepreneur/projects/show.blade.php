@@ -57,11 +57,29 @@
                                 <div class="alert alert-success">
                                     ✓ Has alcanzado el objetivo mínimo
                                 </div>
+
+                                @if($project->status === 'active')
+                                    <form action="{{ route('entrepreneur.projects.finalize', $project) }}" method="POST"
+                                          onsubmit="return confirm('¿Finalizar el proyecto y transferir €{{ number_format($project->current_funding, 2) }} a tu monedero?')">
+                                        @csrf
+                                        <button type="submit" class="btn btn-success btn-lg w-100">
+                                            Finalizar Proyecto y Recibir Fondos (€{{ number_format($project->current_funding, 2) }})
+                                        </button>
+                                    </form>
+                                @endif
+
+                                @if($project->status === 'inactive')
+                                    <div class="alert alert-info">
+                                        <strong>Proyecto Finalizado</strong><br>
+                                        Los fondos ya fueron transferidos a tu monedero.
+                                    </div>
+                                @endif
                             @else
                                 <div class="alert alert-warning">
                                     Necesitas €{{ number_format($project->min_funding - $project->current_funding, 2) }} más para alcanzar el mínimo
                                 </div>
                             @endif
+                            {{-- FIN BLOQUE --}}
 
                             <p>
                                 <strong>Fecha Límite:</strong> {{ $project->deadline->format('d/m/Y') }}
@@ -133,3 +151,4 @@
     </div>
 </div>
 @endsection
+
