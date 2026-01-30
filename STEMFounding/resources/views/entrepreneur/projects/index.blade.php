@@ -7,11 +7,15 @@
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <span>Mis Proyectos</span>
-                    <a href="{{ route('entrepreneur.projects.create') }}" class="btn btn-primary btn-sm">
-                        Crear Proyecto
-                    </a>
+                    <div>
+                        <a href="{{ route('entrepreneur.wallet') }}" class="btn btn-success btn-sm me-2">
+                            Mi Monedero: €{{ number_format(Auth::user()->wallet, 2) }}
+                        </a>
+                        <a href="{{ route('entrepreneur.projects.create') }}" class="btn btn-primary btn-sm">
+                            Crear Proyecto
+                        </a>
+                    </div>
                 </div>
-
                 <div class="card-body">
                     @if(session('success'))
                         <div class="alert alert-success">{{ session('success') }}</div>
@@ -21,7 +25,6 @@
                         <div class="alert alert-danger">{{ session('error') }}</div>
                     @endif
 
-                    <!-- Filtros -->
                     <div class="mb-3">
                         <a href="{{ route('entrepreneur.projects.index', ['status' => 'all']) }}"
                            class="btn btn-sm {{ $status == 'all' ? 'btn-primary' : 'btn-outline-secondary' }}">
