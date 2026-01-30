@@ -60,6 +60,12 @@ Route::middleware(['auth', 'checkBanned', 'role:entrepreneur'])->prefix('entrepr
     // Ver detalle de proyecto
     Route::get('/projects/{project}', [App\Http\Controllers\ProjectController::class, 'show'])
         ->name('projects.show');
+
+    Route::get('/wallet', [App\Http\Controllers\EntrepreneurWalletController::class, 'index'])
+        ->name('wallet');
+
+    Route::post('/wallet/withdraw', [App\Http\Controllers\EntrepreneurWalletController::class, 'withdraw'])
+        ->name('wallet.withdraw');
 });
 
 // Administradores
@@ -94,3 +100,4 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/users/{user}/unban', [App\Http\Controllers\AdminController::class, 'unbanUser'])
         ->name('users.unban');
 });
+
