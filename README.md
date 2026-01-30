@@ -34,3 +34,10 @@
   - **Tiempo estimado: 6H**
   - **Progreso:**
     - **Implementadas las funcionalidades de inversion**
+
+**Viernes 30**
+- **Objetivo: Implementar automatizacion y pagina de inicio con carrusel**
+  - **Tiempo estimado: 4H**
+  - **Progreso:**
+    - **Implementadas las funcionalidades automaticas**
+
