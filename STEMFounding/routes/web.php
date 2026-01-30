@@ -61,6 +61,10 @@ Route::middleware(['auth', 'checkBanned', 'role:entrepreneur'])->prefix('entrepr
     Route::get('/projects/{project}', [App\Http\Controllers\ProjectController::class, 'show'])
         ->name('projects.show');
 
+    // Finalizar proyecto
+    Route::post('/projects/{project}/finalize', [App\Http\Controllers\ProjectController::class, 'finalize'])
+        ->name('projects.finalize');
+
     Route::get('/wallet', [App\Http\Controllers\EntrepreneurWalletController::class, 'index'])
         ->name('wallet');
 
