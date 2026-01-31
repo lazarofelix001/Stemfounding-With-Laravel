@@ -3,13 +3,14 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
 // Rutas publicas
-Route::get('/', function () {
-    return view('welcome');
-})->name('home.public');
+Route::get('/', [App\Http\Controllers\PublicController::class, 'index'])
+    ->name('home.public');
 
-Route::get('/proyectos', function () {
-    return '<h1>Proyectos Públicos</h1><p>Aquí verás todos los proyectos activos</p>';
-})->name('public.projects');
+Route::get('/proyectos', [App\Http\Controllers\PublicController::class, 'projects'])
+    ->name('public.projects');
+
+Route::get('/proyecto/{project}', [App\Http\Controllers\PublicController::class, 'show'])
+    ->name('public.project.detail');
 
 // Rutas Autenticacion
 Auth::routes();
