@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\Project;
 use Illuminate\Http\Request;
+use App\Models\ProjectUpdate;
+use Illuminate\Support\Facades\DB;
+
 
 class AdminController extends Controller
 {
@@ -35,6 +38,18 @@ class AdminController extends Controller
 
         $project->update(['status' => 'active']);
 
+        ProjectUpdate::create([
+            'project_id' => $project->id,
+            'user_id' => Auth::id(),
+            'type' => 'status_changed',
+            'description' => 'Proyecto aprobado por administrador',
+            'changes' => [
+                'status' => ['old' => 'pending', 'new' => 'active'],
+            ],
+        ]);
+
+        DB::commit();
+
         return redirect()->route('admin.projects.pending')
             ->with('success', 'Proyecto aprobado exitosamente.');
     }
@@ -46,6 +61,18 @@ class AdminController extends Controller
         }
 
         $project->update(['status' => 'rejected']);
+
+        ProjectUpdate::create([
+            'project_id' => $project->id,
+            'user_id' => Auth::id(),
+            'type' => 'status_changed',
+            'description' => 'Proyecto rechazado por administrador',
+            'changes' => [
+                'status' => ['old' => 'pending', 'new' => 'rejected'],
+            ],
+        ]);
+
+        DB::commit();
 
         return redirect()->route('admin.projects.pending')
             ->with('success', 'Proyecto rechazado.');

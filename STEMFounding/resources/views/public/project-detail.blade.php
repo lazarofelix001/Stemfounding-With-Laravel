@@ -116,6 +116,43 @@
         </div>
 
         <div class="text-center mt-4">
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Historial de Actualizaciones</h5>
+                    </div>
+                    <div class="card-body">
+                        @if($project->updates->isEmpty())
+                            <p class="text-muted">No hay actualizaciones registradas.</p>
+                        @else
+                            @foreach($project->updates()->orderBy('created_at', 'desc')->get() as $update)
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <strong>
+                                                    @if($update->type === 'created')
+                                                        🎉 Proyecto Creado
+                                                    @elseif($update->type === 'edited')
+                                                        ✏️ Proyecto Actualizado
+                                                    @elseif($update->type === 'finalized')
+                                                        ✅ Proyecto Finalizado con Éxito
+                                                    @endif
+                                                </strong>
+                                                <p class="text-muted mb-0 small">{{ $update->created_at->format('d/m/Y H:i') }}</p>
+                                            </div>
+                                        </div>
+
+                                        <p class="mb-0 mt-2">{{ $update->description }}</p>
+                                    </div>
+                                </div>
+                            @endforeach
+                        @endif
+                    </div>
+                </div>
+            </div>
+        </div>
             <a href="{{ route('public.projects') }}" class="btn btn-outline-primary">← Ver Más Proyectos</a>
         </div>
     </div>
