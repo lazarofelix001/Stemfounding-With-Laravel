@@ -62,6 +62,17 @@ Route::middleware(['auth', 'checkBanned', 'role:entrepreneur'])->prefix('entrepr
     Route::get('/projects/{project}', [App\Http\Controllers\ProjectController::class, 'show'])
         ->name('projects.show');
 
+    // Editar proyecto
+    Route::get('/projects/{project}/edit', [App\Http\Controllers\ProjectController::class, 'edit'])
+        ->name('projects.edit');
+
+    Route::put('/projects/{project}', [App\Http\Controllers\ProjectController::class, 'update'])
+        ->name('projects.update');
+
+    // Eliminar proyecto
+    Route::delete('/projects/{project}', [App\Http\Controllers\ProjectController::class, 'destroy'])
+        ->name('projects.destroy');
+
     // Finalizar proyecto
     Route::post('/projects/{project}/finalize', [App\Http\Controllers\ProjectController::class, 'finalize'])
         ->name('projects.finalize');

@@ -62,7 +62,15 @@ class ProjectController extends Controller
 
         $validated['user_id'] = Auth::id();
         $validated['status'] = 'pending';
-        Project::create($validated);
+        $project = Project::create($validated);
+
+        ProjectUpdate::create([
+            'project_id' => $project->id,
+            'user_id' => Auth::id(),
+            'type' => 'created',
+            'description' => 'Proyecto creado',
+            'changes' => null,
+        ]);
 
         return redirect()->route('entrepreneur.projects.index')
             ->with('success', 'Proyecto creado exitosamente. Está pendiente de aprobación.');
@@ -196,6 +204,16 @@ class ProjectController extends Controller
             $project->user->increment('wallet', $project->current_funding);
 
             $project->update(['status' => 'inactive']);
+
+            ProjectUpdate::create([
+                'project_id' => $project->id,
+                'user_id' => Auth::id(),
+                'type' => 'finalized',
+                'description' => 'Proyecto finalizado exitosamente',
+                'changes' => [
+                'funds_transferred' => $project->current_funding,
+                ],
+            ]);
 
             DB::commit();
 
