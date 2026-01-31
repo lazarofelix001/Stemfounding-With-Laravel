@@ -41,3 +41,12 @@
   - **Progreso:**
     - **Implementadas las funcionalidades automaticas**
 
+**Sabado 31**
+- **Objetivo: Terminar todo lo referente con php**
+  - **Tiempo estimado: 6H**
+  - **Progreso:**
+    - **Terminada la pagina de inicio con carrusel**
+
+
+
+
