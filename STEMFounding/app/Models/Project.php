@@ -58,4 +58,8 @@ class Project extends Model
     {
         return $this->deadline < now();
     }
+    public function updates()
+    {
+        return $this->hasMany(ProjectUpdate::class);
+    }
 }
