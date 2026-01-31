@@ -11,6 +11,21 @@
                         <span class="badge bg-{{ $project->status == 'active' ? 'success' : ($project->status == 'pending' ? 'warning' : ($project->status == 'rejected' ? 'danger' : 'secondary')) }}">
                             {{ ucfirst($project->status) }}
                         </span>
+
+                        @if($project->status === 'pending' || ($project->status === 'active' && $project->investments->count() === 0))
+                            <a href="{{ route('entrepreneur.projects.edit', $project) }}" class="btn btn-warning btn-sm ms-2">
+                                Editar
+                            </a>
+                        @endif
+
+                        @if(in_array($project->status, ['pending', 'rejected']))
+                            <form action="{{ route('entrepreneur.projects.destroy', $project) }}" method="POST" class="d-inline" onsubmit="return confirm('¿Estás seguro de eliminar este proyecto?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                            </form>
+                        @endif
+
                         <a href="{{ route('entrepreneur.projects.index') }}" class="btn btn-secondary btn-sm ms-2">Volver</a>
                     </div>
                 </div>
@@ -79,7 +94,6 @@
                                     Necesitas €{{ number_format($project->min_funding - $project->current_funding, 2) }} más para alcanzar el mínimo
                                 </div>
                             @endif
-                            {{-- FIN BLOQUE --}}
 
                             <p>
                                 <strong>Fecha Límite:</strong> {{ $project->deadline->format('d/m/Y') }}
@@ -137,7 +151,7 @@
                                         <tr>
                                             <td colspan="2" class="text-end"><strong>Total:</strong></td>
                                             <td colspan="2">
-                                                <strong>€{{ number_format($project->investments->where('status', 'invested')->sum('amount'), 2) }}</strong>
+                                                <strong>€{{ $project->investments->where('status', 'invested')->sum('amount') }}</strong>
                                             </td>
                                         </tr>
                                     </tfoot>
@@ -145,6 +159,64 @@
                             </div>
                         @endif
                     @endif
+
+
+                    <hr>
+                    <h5>Historial de Cambios</h5>
+
+                    @if($project->updates->isEmpty())
+                        <p class="text-muted">No hay actualizaciones registradas.</p>
+                    @else
+                        <div class="timeline">
+                            @foreach($project->updates()->orderBy('created_at', 'desc')->get() as $update)
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <strong>
+                                            @if($update->type === 'created')
+                                                🎉 Proyecto Creado
+                                            @elseif($update->type === 'edited')
+                                                ✏️ Proyecto Editado
+                                            @elseif($update->type === 'status_changed')
+                                                🔄 Estado Cambiado
+                                            @elseif($update->type === 'finalized')
+                                                ✅ Proyecto Finalizado
+                                            @endif
+                                        </strong>
+
+                                        <p class="text-muted mb-0 small">
+                                            {{ $update->created_at->format('d/m/Y H:i') }}
+                                        </p>
+
+                                        @if($update->changes)
+                                            <div class="mt-2">
+                                                <small class="text-muted">Cambios realizados:</small>
+                                                <ul class="mb-0 small">
+                                                    @foreach($update->changes as $field => $change)
+                                                        @if(is_array($change))
+                                                            <li>
+                                                                <strong>{{ ucfirst(str_replace('_', ' ', $field)) }}:</strong>
+                                                                @if(in_array($field, ['min_funding','max_funding']))
+                                                                    €{{ number_format($change['old'], 2) }} → €{{ number_format($change['new'], 2) }}
+                                                                @else
+                                                                    "{{ Str::limit($change['old'], 50) }}" → "{{ Str::limit($change['new'], 50) }}"
+                                                                @endif
+                                                            </li>
+                                                        @elseif($field === 'funds_transferred')
+                                                            <li>
+                                                                <strong>Fondos transferidos:</strong>
+                                                                €{{ number_format($change, 2) }}
+                                                            </li>
+                                                        @endif
+                                                    @endforeach
+                                                </ul>
+                                            </div>
+                                        @endif
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
+
                 </div>
             </div>
         </div>
