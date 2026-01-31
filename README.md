@@ -46,6 +46,7 @@
   - **Tiempo estimado: 6H**
   - **Progreso:**
     - **Terminada la pagina de inicio con carrusel**
+    - **Implementada la actualizacion de los proyectos**
 
 
 
