@@ -48,8 +48,8 @@
                                 <strong>Máximo:</strong> €{{ number_format($project->max_funding, 2) }}
                             </p>
 
-                            <div class="progress mb-3" style="height: 25px;">
-                                <div class="progress-bar bg-success" role="progressbar" style="width: {{ $project->funding_percentage }}%">
+                            <div class="progress progress-animated mb-3" style="height: 25px;">
+                                <div class="progress-bar bg-success" role="progressbar" style="--progress-width: {{ $project->funding_percentage }}%">
                                     {{ round($project->funding_percentage) }}%
                                 </div>
                             </div>
@@ -90,7 +90,7 @@
                                         @enderror
                                     </div>
 
-                                    <button type="submit" class="btn btn-success btn-lg w-100">
+                                    <button type="submit" class="btn btn-success btn-lg w-100" id="investBtn" onclick="handleInvest(this)">
                                         Invertir Ahora
                                     </button>
                                 </form>
@@ -112,4 +112,16 @@
         </div>
     </div>
 </div>
+
+<script>
+function handleInvest(btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Procesando...';
+
+    setTimeout(() => {
+        btn.classList.add('btn-flash');
+    }, 100);
+}
+</script>
 @endsection
+
