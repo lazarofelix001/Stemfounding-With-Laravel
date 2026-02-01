@@ -54,6 +54,7 @@
   - **Tiempo estimado: 8H**
   - **Progreso:**
     - **Terminada la API basica**
+    - **Terminada la pagina en react**
 
 
 
