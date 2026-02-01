@@ -73,6 +73,67 @@ function ProjectDetail({ projectId, onBack }) {
                         Fecha límite: {project.deadline}
                     </p>
                 </div>
+                {project.investments && project.investments.length > 0 && (
+                    <div>
+                        <h4>Inversiones Recibidas</h4>
+                        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                            <thead>
+                                <tr style={{ background: '#f8f9fa' }}>
+                                    <th style={thStyle}>Fecha</th>
+                                    <th style={thStyle}>Inversor</th>
+                                    <th style={thStyle}>Importe</th>
+                                    <th style={thStyle}>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {project.investments.map((inv) => (
+                                    <tr key={inv.id} style={{ borderBottom: '1px solid #eee' }}>
+                                        <td style={tdStyle}>{inv.created_at}</td>
+                                        <td style={tdStyle}>{inv.user?.name}</td>
+                                        <td style={tdStyle}>€{Number(inv.amount).toFixed(2)}</td>
+                                        <td style={tdStyle}>{inv.status}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
 
-  )
+                {/* Historial */}
+                {project.updates && project.updates.length > 0 && (
+                    <div style={{ marginTop: '24px' }}>
+                        <h4>Historial de Cambios</h4>
+                        {project.updates.map((update) => (
+                            <div key={update.id} style={{ border: '1px solid #eee', borderRadius: '6px', padding: '10px', marginBottom: '8px' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                                    <strong>{update.description}</strong>
+                                    <small style={{ color: '#999' }}>{update.created_at}</small>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </div>
+        </div>
+    );
 }
+
+const cardStyle = {
+    border: '1px solid #ddd',
+    borderRadius: '8px',
+    padding: '24px',
+    background: 'white',
+};
+
+const badgeStyle = (status) => ({
+    padding: '4px 10px',
+    borderRadius: '12px',
+    fontSize: '13px',
+    background: status === 'active' ? '#d4edda' : status === 'pending' ? '#fff3cd' : status === 'rejected' ? '#f8d7da' : '#e2e3e5',
+    color: status === 'active' ? '#155724' : status === 'pending' ? '#856404' : status === 'rejected' ? '#721c24' : '#383d41',
+});
+
+const thStyle = { padding: '8px', textAlign: 'left', borderBottom: '2px solid #eee' };
+const tdStyle = { padding: '8px', borderBottom: '1px solid #eee' };
+
+export default ProjectDetail;
