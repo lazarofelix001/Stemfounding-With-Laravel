@@ -49,5 +49,12 @@
     - **Implementada la actualizacion de los proyectos**
 
 
+**Domingo 01**
+- **Objetivo: API y REACT Basico**
+  - **Tiempo estimado: 8H**
+  - **Progreso:**
+    - **Terminada la API basica**
+
+
 
 
