@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>STEMFounding - Financiación para Proyectos Innovadores</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/animations.css') }}">
     <style>
         .hero-section {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -149,17 +150,17 @@
             </div>
         @else
             <div class="row g-4">
-                @foreach($activeProjects as $project)
+                @foreach($activeProjects as $index => $project)
                     <div class="col-md-4">
-                        <div class="card project-card">
+                        <div class="card project-card project-card-animated animate-fadeInUp animate-delay-{{ min($index + 1, 6) }}">
                             <img src="{{ $project->image_url }}" class="card-img-top" alt="{{ $project->title }}" style="height: 200px; object-fit: cover;">
                             <div class="card-body d-flex flex-column">
                                 <h5 class="card-title">{{ $project->title }}</h5>
                                 <p class="text-muted small mb-2">Por {{ $project->user->name }}</p>
                                 <p class="card-text flex-grow-1">{{ Str::limit($project->description, 80) }}</p>
 
-                                <div class="progress mb-2">
-                                    <div class="progress-bar bg-success" style="width: {{ $project->funding_percentage }}%">
+                                <div class="progress progress-animated mb-2">
+                                    <div class="progress-bar bg-success" style="--progress-width: {{ $project->funding_percentage }}%">
                                         {{ round($project->funding_percentage) }}%
                                     </div>
                                 </div>
@@ -222,3 +223,4 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+

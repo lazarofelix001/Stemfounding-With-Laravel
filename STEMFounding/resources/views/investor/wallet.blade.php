@@ -12,11 +12,11 @@
 
                 <div class="card-body">
                     @if(session('success'))
-                        <div class="alert alert-success">{{ session('success') }}</div>
+                        <div class="alert alert-success alert-animated">{{ session('success') }}</div>
                     @endif
 
                     @if(session('error'))
-                        <div class="alert alert-danger">{{ session('error') }}</div>
+                        <div class="alert alert-danger alert-animated">{{ session('error') }}</div>
                     @endif
 
                     <div class="text-center mb-4">
@@ -27,7 +27,6 @@
                     <hr>
 
                     <div class="row">
-                        <!-- Añadir Fondos -->
                         <div class="col-md-6">
                             <div class="card">
                                 <div class="card-header bg-success text-white">
@@ -46,7 +45,7 @@
                                                    min="1"
                                                    required>
                                         </div>
-                                        <button type="submit" class="btn btn-success w-100">
+                                        <button type="submit" class="btn btn-success w-100" onclick="handleWallet(this)">
                                             Añadir Dinero
                                         </button>
                                     </form>
@@ -54,12 +53,11 @@
                             </div>
                         </div>
 
-                        <!-- Retirar Fondos -->
                         <div class="col-md-6">
                             <div class="card">
-                                <div class="card-header bg-warning">
-                                    Retirar Fondos
-                                </div>
+                                <button type="submit" class="btn btn-warning w-100" onclick="handleWallet(this)">
+                                    Retirar Dinero
+                                </button>
                                 <div class="card-body">
                                     <form action="{{ route('investor.wallet.withdraw') }}" method="POST">
                                         @csrf
@@ -92,4 +90,15 @@
         </div>
     </div>
 </div>
+
+<script>
+function handleInvest(form) {
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Procesando...';
+    return true;
+}
+</script>
+
 @endsection
+

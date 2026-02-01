@@ -26,7 +26,6 @@
 
                     <hr>
 
-                    <!-- Retirar Fondos -->
                     <div class="row justify-content-center">
                         <div class="col-md-8">
                             <div class="card">
@@ -53,7 +52,7 @@
                                                        required>
                                                 <small class="text-muted">Máximo: €{{ number_format(Auth::user()->wallet, 2) }}</small>
                                             </div>
-                                            <button type="submit" class="btn btn-success w-100">
+                                            <button type="submit" class="btn btn-success w-100" onclick="handleWallet(this)">
                                                 Retirar Dinero
                                             </button>
                                         </form>
@@ -69,7 +68,6 @@
 
                     <hr>
 
-                    <!-- Proyectos Exitosos -->
                     <h5 class="mt-4">Proyectos Exitosos</h5>
                     @if($successfulProjects->isEmpty())
                         <p class="text-muted">Aún no tienes proyectos exitosos.</p>
@@ -108,4 +106,13 @@
         </div>
     </div>
 </div>
+<script>
+function handleInvest(form) {
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Procesando...';
+    return true;
+}
+</script>
+
 @endsection
