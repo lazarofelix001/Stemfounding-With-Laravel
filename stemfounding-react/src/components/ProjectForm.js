@@ -179,3 +179,42 @@ function ProjectForm({ userId, editProjectId, onSuccess, onCancel }) {
     );
 
 }
+const cardStyle = {
+    border: '1px solid #ddd',
+    borderRadius: '8px',
+    padding: '24px',
+    background: 'white',
+};
+
+const fieldStyle = { marginBottom: '16px' };
+const labelStyle = { display: 'block', marginBottom: '4px', fontWeight: 'bold', fontSize: '14px' };
+const inputStyle = {
+    width: '100%',
+    padding: '8px 10px',
+    border: '1px solid #ccc',
+    borderRadius: '4px',
+    fontSize: '14px',
+    boxSizing: 'border-box',
+};
+
+const btnPrimary = {
+    padding: '8px 20px',
+    background: '#007bff',
+    color: 'white',
+    border: 'none',
+    borderRadius: '4px',
+    cursor: 'pointer',
+    fontSize: '14px',
+};
+
+const btnSecondary = {
+    padding: '8px 20px',
+    background: '#6c757d',
+    color: 'white',
+    border: 'none',
+    borderRadius: '4px',
+    cursor: 'pointer',
+    fontSize: '14px',
+};
+
+export default ProjectForm;
