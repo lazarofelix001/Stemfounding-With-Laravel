@@ -129,3 +129,29 @@ function ProjectList({ userId, onSelectProject, onEdit }) {
         </div>
     );
 }
+const cardStyle = {
+    border: '1px solid #ddd',
+    borderRadius: '8px',
+    padding: '16px',
+    background: 'white',
+};
+
+const actionBtn = (color) => ({
+    padding: '4px 10px',
+    background: color,
+    color: 'white',
+    border: 'none',
+    borderRadius: '4px',
+    cursor: 'pointer',
+    fontSize: '13px',
+});
+
+const badgeStyle = (status) => ({
+    padding: '2px 8px',
+    borderRadius: '12px',
+    fontSize: '12px',
+    background: status === 'active' ? '#d4edda' : status === 'pending' ? '#fff3cd' : status === 'rejected' ? '#f8d7da' : '#e2e3e5',
+    color: status === 'active' ? '#155724' : status === 'pending' ? '#856404' : status === 'rejected' ? '#721c24' : '#383d41',
+});
+
+export default ProjectList;
