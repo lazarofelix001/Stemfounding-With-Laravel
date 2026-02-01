@@ -61,4 +61,135 @@ class ApiProjectController extends Controller
             'data' => $project,
         ]);
     }
+    public function store(Request $request): JsonResponse
+    {
+        if (!$request->has('user_id')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Se requiere user_id.',
+            ], 422);
+        }
+
+        $activeCount = Project::where('user_id', $request->user_id)
+            ->whereIn('status', ['active', 'pending'])
+            ->count();
+
+        if ($activeCount >= 2) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Ya tienes 2 proyectos activos/pendientes. No puedes crear más.',
+            ], 422);
+        }
+
+        $validated = $request->validate([
+            'user_id' => 'required|numeric|exists:users,id',
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'image_url' => 'required|url',
+            'video_url' => 'nullable|url',
+            'min_funding' => 'required|numeric|min:1',
+            'max_funding' => 'required|numeric|min:1|gt:min_funding',
+            'deadline' => 'required|date|after:today',
+        ]);
+
+        DB::beginTransaction();
+        try {
+            $validated['status'] = 'pending';
+
+            $project = Project::create($validated);
+
+            ProjectUpdate::create([
+                'project_id' => $project->id,
+                'user_id' => $validated['user_id'],
+                'type' => 'created',
+                'description' => 'Proyecto creado desde API',
+            ]);
+
+            DB::commit();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Proyecto creado exitosamente.',
+                'data' => $project->load('user:id,name'),
+            ], 201);
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'success' => false,
+                'message' => 'Error al crear el proyecto.',
+            ], 500);
+        }
+    }
+
+    public function update(Request $request, Project $project): JsonResponse
+    {
+        if (!$request->has('user_id')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Se requiere user_id.',
+            ], 422);
+        }
+
+        if ($project->user_id != $request->user_id) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No tienes permiso para editar este proyecto.',
+            ], 403);
+        }
+
+        if ($project->status !== 'pending' && !($project->status === 'active' && $project->investments->count() === 0)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No se puede editar este proyecto.',
+            ], 422);
+        }
+
+        $validated = $request->validate([
+            'title' => 'sometimes|required|string|max:255',
+            'description' => 'sometimes|required|string',
+            'image_url' => 'sometimes|required|url',
+            'video_url' => 'nullable|url',
+            'min_funding' => 'sometimes|required|numeric|min:1',
+            'max_funding' => 'sometimes|required|numeric|min:1|gt:min_funding',
+            'deadline' => 'sometimes|required|date|after:today',
+        ]);
+
+        DB::beginTransaction();
+        try {
+            $changes = [];
+            foreach ($validated as $key => $value) {
+                if ($project->$key != $value) {
+                    $changes[$key] = ['old' => $project->$key, 'new' => $value];
+                }
+            }
+
+            $project->update($validated);
+
+            if (!empty($changes)) {
+                ProjectUpdate::create([
+                    'project_id' => $project->id,
+                    'user_id' => $request->user_id,
+                    'type' => 'edited',
+                    'description' => 'Proyecto editado desde API',
+                    'changes' => $changes,
+                ]);
+            }
+
+            DB::commit();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Proyecto actualizado exitosamente.',
+                'data' => $project->load('user:id,name'),
+            ]);
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'success' => false,
+                'message' => 'Error al actualizar el proyecto.',
+            ], 500);
+        }
+    }
 }
