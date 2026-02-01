@@ -192,4 +192,38 @@ class ApiProjectController extends Controller
             ], 500);
         }
     }
+
+    public function destroy(Request $request, Project $project): JsonResponse
+    {
+        // Validar que se envía user_id
+        if (!$request->has('user_id')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Se requiere user_id.',
+            ], 422);
+        }
+
+        // Verificar que el usuario es el dueño
+        if ($project->user_id != $request->user_id) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No tienes permiso para eliminar este proyecto.',
+            ], 403);
+        }
+
+        // Solo eliminar proyectos pendientes o rechazados
+        if (!in_array($project->status, ['pending', 'rejected'])) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Solo se pueden eliminar proyectos pendientes o rechazados.',
+            ], 422);
+        }
+
+        $project->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Proyecto eliminado exitosamente.',
+        ]);
+    }
 }
