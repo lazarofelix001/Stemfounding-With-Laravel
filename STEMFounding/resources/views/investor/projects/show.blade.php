@@ -114,14 +114,13 @@
 </div>
 
 <script>
-function handleInvest(btn) {
+function handleInvest(form) {
+    const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true;
     btn.innerHTML = '<span class="spinner"></span> Procesando...';
-
-    setTimeout(() => {
-        btn.classList.add('btn-flash');
-    }, 100);
+    return true;
 }
 </script>
+
 @endsection
 
